@@ -1,0 +1,1016 @@
+@import url('https://fonts.googleapis.cn/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700&family=Orbitron:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ 基础 ============ */
+:root {
+  --ink: #f3eeff;
+  --ink-dim: #9aa3c7;
+  --fire: #ff7a29;
+  --fire-gold: #ffc53d;
+  --badge: #e8b54d;
+  --card: #10173699;
+  --line: #ffffff14;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #02040c;
+  color: var(--ink);
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#app {
+  height: 100dvh;
+}
+
+.font-display {
+  font-family: 'ZCOOL QingKe HuangYou', 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-num {
+  font-family: 'Orbitron', 'Noto Sans SC', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ App 外壳（375px 设计，桌面居中） ============ */
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  background: #050814;
+  overflow: hidden;
+}
+
+@media (min-width: 520px) {
+  .app-shell {
+    border-left: 1px solid #ffffff10;
+    border-right: 1px solid #ffffff10;
+    box-shadow: 0 0 80px #00000088;
+  }
+}
+
+.page-host {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-enter {
+  animation: pageIn 0.22s ease-out both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ 通用控件 ============ */
+.btn-fire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ff9a4d, #ff7a29 55%, #f0531d);
+  color: #fff8ee;
+  font-family: 'ZCOOL QingKe HuangYou', 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  box-shadow:
+    0 6px 24px #ff7a2940,
+    inset 0 1px 0 #ffffff38;
+  transition: transform 0.12s ease;
+  user-select: none;
+}
+
+.btn-fire:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid #ffffff1f;
+  border-radius: 14px;
+  background: #ffffff08;
+  color: #c9cfe8;
+  font-size: 14px;
+  transition: transform 0.12s ease;
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.field {
+  border: 1px solid #ffffff1f;
+  border-radius: 12px;
+  background: #0a0f24;
+  color: var(--ink);
+  padding: 10px 12px;
+  font-size: 15px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.field:focus {
+  border-color: #ff7a2988;
+  box-shadow: 0 0 0 3px #ff7a2922;
+}
+
+.quick-km {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid #ffc53d33;
+  background: #ffc53d10;
+  color: var(--fire-gold);
+  font-size: 13px;
+}
+
+.quick-km:active {
+  transform: scale(0.95);
+}
+
+.day-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid #ffc53d33;
+  background: linear-gradient(160deg, #ffc53d1a, #ff7a2910);
+}
+
+/* 云同步入口按钮 */
+.sync-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #ffffff1a;
+  background: #ffffff0d;
+  color: #9aa3c7;
+  transition: transform 0.15s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sync-btn:active {
+  transform: scale(0.92);
+  color: #5ef2c8;
+  border-color: #5ef2c833;
+}
+.sync-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.sync-dot {
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ff7a29;
+  box-shadow: 0 0 6px #ff7a29cc;
+}
+.sync-dot.is-on {
+  background: #5ef2c8;
+  box-shadow: 0 0 6px #5ef2c8cc;
+}
+
+/* ============ 天空场景 ============ */
+.sky {
+  transition: background 0.8s ease;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 999px;
+  background: #ffffff;
+  opacity: 0.7;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* 打卡升空时星星高速下移（火箭上升视差） */
+.launching .stars .star {
+  animation: starwarp 0.5s linear infinite !important;
+}
+
+@keyframes starwarp {
+  0% {
+    transform: translateY(-16vh) scaleY(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(70vh) scaleY(3.2);
+    opacity: 0;
+  }
+}
+
+.cloud {
+  position: absolute;
+  z-index: 2;
+  width: 220px;
+  height: 46px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, #b8c4f233 0%, transparent 70%);
+  filter: blur(6px);
+  animation: cloudDrift 26s linear infinite;
+}
+
+.cloud-a {
+  top: 18%;
+  left: -40%;
+}
+
+.cloud-b {
+  top: 46%;
+  left: -30%;
+  animation-duration: 34s;
+  animation-delay: -12s;
+  transform: scale(1.4);
+}
+
+.cloud-c {
+  top: 72%;
+  left: -50%;
+  animation-duration: 42s;
+  animation-delay: -24s;
+  transform: scale(1.8);
+}
+
+@keyframes cloudDrift {
+  from {
+    left: -60%;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+.aurora {
+  position: absolute;
+  z-index: 2;
+  left: -20%;
+  width: 140%;
+  height: 120px;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.5;
+}
+
+.aurora-a {
+  top: 6%;
+  background: linear-gradient(90deg, transparent, #5ef2c855, #8b5cf655, transparent);
+  animation: auroraSway 9s ease-in-out infinite alternate;
+}
+
+.aurora-b {
+  top: 22%;
+  background: linear-gradient(90deg, transparent, #8b5cf644, #5ef2c844, transparent);
+  animation: auroraSway 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes auroraSway {
+  from {
+    transform: translateX(-6%) rotate(-4deg);
+  }
+  to {
+    transform: translateX(6%) rotate(3deg);
+  }
+}
+
+.earth-horizon {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -130px;
+  width: 480px;
+  height: 200px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #4ea8ff55 0%, #2f6fd633 35%, transparent 70%);
+}
+
+.earth-marble {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  bottom: 10%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #7cc4ff, #2f6fd6 45%, #123a80 80%);
+  box-shadow: 0 0 34px #4ea8ff55;
+  overflow: hidden;
+}
+
+.earth-marble-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #ffffff66, transparent 42%);
+}
+
+.moon {
+  position: absolute;
+  z-index: 2;
+  top: 9%;
+  right: 10%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fdf6e3, #d8cfae 60%, #a89e7e);
+  box-shadow: 0 0 40px #fff3d666;
+}
+
+.moon-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: #b9ae8c88;
+}
+
+.moon-crater.c1 {
+  width: 12px;
+  height: 12px;
+  left: 30%;
+  top: 48%;
+}
+
+.moon-crater.c2 {
+  width: 8px;
+  height: 8px;
+  left: 58%;
+  top: 26%;
+}
+
+.moon-crater.c3 {
+  width: 6px;
+  height: 6px;
+  left: 62%;
+  top: 60%;
+}
+
+/* ============ 火箭 ============ */
+.rocket-stage {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 18px 30px #ff7a2926);
+}
+
+.rocket-svg {
+  width: 128px;
+  height: auto;
+  display: block;
+}
+
+.rocket-stage-static .rocket-svg {
+  width: 150px;
+}
+
+.rocket-float {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.flame-outer,
+.flame-mid,
+.flame-core {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.flame-outer {
+  animation: flick 0.13s ease-in-out infinite alternate;
+}
+
+.flame-mid {
+  animation: flick 0.11s ease-in-out infinite alternate-reverse;
+}
+
+.flame-core {
+  animation: flick 0.1s ease-in-out infinite alternate;
+}
+
+@keyframes flick {
+  from {
+    transform: scaleY(0.92) scaleX(1.06);
+  }
+  to {
+    transform: scaleY(1.08) scaleX(0.94);
+  }
+}
+
+/* 打卡升空仪式 */
+.launching .rocket-stage {
+  animation: launchHop 1.4s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.launching .flame-outer {
+  animation: flickBig 0.12s ease-in-out infinite alternate;
+}
+
+.launching .flame-mid,
+.launching .flame-core {
+  animation: flickBig 0.1s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flickBig {
+  from {
+    transform: scaleY(1.3) scaleX(1.2);
+  }
+  to {
+    transform: scaleY(1.85) scaleX(0.9);
+  }
+}
+
+@keyframes launchHop {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+  22% {
+    transform: translate(-50%, calc(-50% + 10px));
+  }
+  62% {
+    transform: translate(-50%, calc(-50% - 58px));
+  }
+  100% {
+    transform: translate(-50%, calc(-50% - 20px));
+  }
+}
+
+/* 屏幕微震 */
+.shake {
+  animation: shake 0.55s linear;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3px, 2px);
+  }
+  40% {
+    transform: translate(3px, -2px);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+  }
+  80% {
+    transform: translate(2px, 2px);
+  }
+}
+
+/* ============ 仪表盘 ============ */
+.alt-num {
+  text-shadow: 0 0 26px #ff7a2945;
+}
+
+.progress-fire {
+  background: linear-gradient(90deg, #ffc53d, #ff7a29);
+  box-shadow: 0 0 10px #ff7a2966;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============ 激励 Toast ============ */
+.motivation-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 60;
+  width: min(86vw, 340px);
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  border-radius: 16px;
+  border: 1px solid #ffc53d3d;
+  background: linear-gradient(160deg, #1a1430f2, #101736f2);
+  padding: 12px 16px;
+  box-shadow: 0 12px 40px #000000aa;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.motivation-toast-show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* ============ 弹层 / 底部 Sheet / 里程碑卡 ============ */
+.overlay {
+  background: #02040cb8;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.overlay-show {
+  opacity: 1;
+}
+
+.overlay .sheet {
+  background: linear-gradient(180deg, #151b3d, #0d1230);
+  border: 1px solid #ffffff14;
+  transform: translateY(40px);
+  opacity: 0;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.overlay-show .sheet {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.milestone-card {
+  background:
+    radial-gradient(120% 90% at 50% 0%, #2a2046 0%, #141a3a 55%, #0d1230 100%);
+  border: 1px solid #e8b54d44;
+  box-shadow:
+    0 0 0 1px #ffffff08,
+    0 24px 60px #000000cc,
+    0 0 80px #e8b54d22;
+  transform: scale(0.85) translateY(24px);
+  opacity: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.overlay-show .milestone-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.milestone-medal {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  border-radius: 50%;
+  font-size: 34px;
+  background: linear-gradient(160deg, #f6d78b, #b98a2f);
+  box-shadow:
+    0 0 24px #e8b54d80,
+    inset 0 2px 4px #ffffff88,
+    inset 0 -3px 6px #7a5416aa;
+}
+
+.milestone-medal-dim {
+  background: linear-gradient(160deg, #3a4160, #232945);
+  box-shadow: inset 0 2px 4px #ffffff22;
+  filter: grayscale(0.7);
+}
+
+/* ============ 舷窗风景照 ============ */
+/* 圆形黄铜舷窗框照片（庆祝卡 / 详情卡大图） */
+.porthole-photo {
+  position: relative;
+  z-index: 2;
+  width: 168px;
+  height: 168px;
+  margin: 0 auto;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(160deg, #f6d78b, #8a6420 55%, #d9b264);
+  box-shadow:
+    0 0 26px #e8b54d59,
+    0 8px 24px #00000066,
+    inset 0 2px 3px #ffffff77,
+    inset 0 -3px 6px #5c3f10aa;
+}
+.porthole-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: inset 0 0 18px #00000088;
+}
+/* 铆钉 */
+.porthole-photo::before,
+.porthole-photo::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9b8, #9c7326 70%);
+  box-shadow: 0 1px 2px #00000088;
+  z-index: 3;
+}
+.porthole-photo::before { left: 8px; top: 50%; transform: translateY(-50%); }
+.porthole-photo::after { right: 8px; top: 50%; transform: translateY(-50%); }
+
+/* 未抵达：灰化锁定 */
+.porthole-photo-dim {
+  background: linear-gradient(160deg, #4a5170, #232945 55%, #3a4160);
+  box-shadow: 0 6px 18px #00000066;
+}
+.porthole-photo-dim img {
+  filter: grayscale(0.85) brightness(0.55);
+}
+
+/* 小号舷窗（太空地图节点 / 首页芯片） */
+.porthole-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(160deg, #f6d78b, #8a6420 55%, #d9b264);
+  box-shadow: 0 0 10px #e8b54d44;
+}
+.porthole-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.porthole-thumb-dim {
+  background: linear-gradient(160deg, #4a5170, #2a3050);
+  box-shadow: none;
+}
+.porthole-thumb-dim img {
+  filter: grayscale(0.9) brightness(0.5);
+}
+
+/* 首页「此刻窗外」悬浮芯片 */
+.porthole-chip {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid #e8b54d38;
+  background: #0b1030d9;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.porthole-chip:active { transform: scale(0.96); }
+.porthole-chip .porthole-thumb { width: 34px; height: 34px; }
+
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.burst-particle {
+  position: absolute;
+  border-radius: 999px;
+  animation: burst 1.15s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* ============ 太空地图 ============ */
+.map-scroll {
+  scrollbar-width: none;
+}
+
+.map-scroll::-webkit-scrollbar,
+.records-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.map-axis {
+  position: relative;
+  margin: 0 auto;
+  max-width: 360px;
+}
+
+.map-line {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  bottom: 24px;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff22, #ffffff0d);
+}
+
+.map-line-glow {
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffc53d, #ff7a29 70%, #ff7a2922);
+  box-shadow: 0 0 12px #ff7a2966;
+}
+
+.map-rocket {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.map-rocket .rocket-svg {
+  width: 46px;
+  filter: drop-shadow(0 0 14px #ff7a2980);
+}
+
+.map-rocket .rocket-float {
+  animation: floaty 2.6s ease-in-out infinite;
+}
+
+.map-station {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.map-node {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 2px solid #3a4160;
+  background: #141a38;
+  color: #050814;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.map-node-lit {
+  border-color: #f6d78b;
+  background: linear-gradient(160deg, #f6d78b, #b98a2f);
+  box-shadow: 0 0 18px #e8b54d80;
+  color: #3d2c05;
+}
+
+.map-node-ground {
+  border-color: #ff7a29;
+  background: linear-gradient(160deg, #ff9a4d, #d63b22);
+  box-shadow: 0 0 18px #ff7a2977;
+}
+
+.map-card {
+  width: 78%;
+  margin-top: 34px;
+  border-radius: 14px;
+  border: 1px solid #ffffff0f;
+  background: #0d1330cc;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.map-card:active {
+  transform: scale(0.98);
+}
+
+.map-card-lit {
+  border-color: #e8b54d3d;
+  background: linear-gradient(160deg, #241e38cc, #141a3acc);
+}
+
+/* ============ 百日记录 ============ */
+.records-scroll {
+  scrollbar-width: none;
+}
+
+.stat-card {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 10px 12px;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  font-size: 9px;
+  background: #ffffff08;
+}
+
+.cell-day {
+  color: #565f88;
+  font-size: 9px;
+}
+
+.cell-date {
+  color: #ffc53d99;
+  font-size: 7px;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+.cell-lit {
+  background: linear-gradient(160deg, #ffc53d2e, #ff7a2933);
+  border: 1px solid #ffc53d55;
+}
+
+.cell-km {
+  color: var(--fire-gold);
+  font-weight: 700;
+  font-size: 10.5px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-missed {
+  background: #ffffff05;
+}
+
+.cell-missed:hover {
+  background: #ffffff12;
+}
+
+.cell-tappable {
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cell-tappable:active {
+  transform: scale(0.86);
+  box-shadow: 0 0 14px #ffc53d40;
+}
+
+.cell-future {
+  background: #ffffff03;
+}
+
+.cell-future .cell-day {
+  color: #343b5c;
+}
+
+.cell-today {
+  outline: 2px solid #ff7a29;
+  outline-offset: 1px;
+  animation: todayPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes todayPulse {
+  0%,
+  100% {
+    outline-color: #ff7a29;
+  }
+  50% {
+    outline-color: #ff7a2940;
+  }
+}
+
+.legend {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-lit {
+  background: linear-gradient(160deg, #ffc53d55, #ff7a2955);
+  border: 1px solid #ffc53d66;
+}
+
+.legend-missed {
+  background: #ffffff10;
+}
+
+.legend-future {
+  background: #ffffff06;
+}
+
+/* ============ 底部 Tab ============ */
+.tabbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #ffffff10;
+  background: linear-gradient(180deg, #0b1026f2, #070b1df2);
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: #6f78a0;
+  transition: color 0.2s ease;
+}
+
+.tab-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tab-label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.tab-item-active {
+  color: var(--fire-gold);
+}
+
+.tab-item-active .tab-icon {
+  filter: drop-shadow(0 0 8px #ffc53d66);
+}
+
+.tab-item:active {
+  transform: scale(0.94);
+}
